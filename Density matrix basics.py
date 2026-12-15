@@ -18,4 +18,21 @@ def analyze_density_matrix(rho, name="Matrix", tol=1e-9):
         abs(b - c.cojugate()) < tol
     )
 
-    
+    if not is_hermitian:
+        print(f"[{name}] invaild: not matrix hermitian.")
+        return
+
+    det = (a*d - b*c).real
+    tr_real = tr.real
+    discriminant = max(0.0, tr_real**2 - 4 * det)
+    lambda_1 = (tr_real + math.sqrt(discriminant)) / 2
+    lambda_2 = (tr_real - math.sqrt(discriminant)) / 2
+
+    is_psd = (lambda_1 >= -tol) and (lambda_2 >= -tol)
+
+    print(f"=== {name} ===")
+    print(f" Trace  : {tr_real:.4f} (valid: {is_unit_trace})")
+    print(f"   Eigenvalues : lambda_1 = {lambda_1:.4f}, lambda_2 = {lambda_2:.4f}")
+    if not (is_unit_trace and is_psd):
+        print("  Status      : INVALID Density Matrix (Eigenvalue < 0 ya Trace != 1)\n")
+        return
