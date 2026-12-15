@@ -36,3 +36,13 @@ def analyze_density_matrix(rho, name="Matrix", tol=1e-9):
     if not (is_unit_trace and is_psd):
         print("  Status      : INVALID Density Matrix (Eigenvalue < 0 ya Trace != 1)\n")
         return
+
+    if abs(lambda_1 - 1.0) < tol and abs(lambda_2) < tol:
+        print("Status : Valid -> pure state (Rank 1)\n")
+    else:
+        print("Status: valid ->  mixed state (statistical uncertainty)\n")
+
+rho_mixed = [
+    [3/4, 1j/8],
+    [-1j/8, 1/4]
+]
